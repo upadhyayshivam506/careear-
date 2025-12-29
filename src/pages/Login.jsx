@@ -56,23 +56,38 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (!validateForm()) {
+    // Validate form
+    const isValid = validateForm()
+    if (!isValid) {
+      // Show errors if validation failed
       return
     }
 
     setLoading(true)
 
-    // Simulate API call
+    // Simulate API call - then navigate to dashboard
     setTimeout(() => {
+      // If user data doesn't exist, create default from email
+      const existingData = localStorage.getItem('userData')
+      if (!existingData) {
+        const emailName = formData.email.split('@')[0]
+        const userData = {
+          fullName: emailName.charAt(0).toUpperCase() + emailName.slice(1),
+          email: formData.email,
+          phoneNumber: ''
+        }
+        localStorage.setItem('userData', JSON.stringify(userData))
+      }
+      
       setLoading(false)
-      alert('Login successful! Redirecting to dashboard...')
-      navigate('/dashboard')
-    }, 1000)
+      // Navigate to dashboard - the home page
+      navigate('/dashboard', { replace: true })
+    }, 800)
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-600 via-primary-700 to-purple-800 flex items-center justify-center px-4 py-8">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-gradient-to-br from-primary-600 via-primary-700 to-purple-800 flex items-center justify-center px-4 py-6 sm:py-8 w-full overflow-x-hidden">
+      <div className="w-full max-w-md mx-auto">
         {/* Logo */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Career Mantra</h1>
@@ -161,7 +176,7 @@ function Login() {
               )}
             </div>
 
-            {/* Login Button */}
+            {/* Login Button - Click to go to Dashboard */}
             <button
               type="submit"
               disabled={loading}
@@ -182,17 +197,17 @@ function Login() {
           </form>
 
           {/* Create Account Link */}
-          <div className="mt-8 text-center">
+          {/* <div className="mt-8 text-center">
             <p className="text-gray-600 text-sm">
               Don't have an account?{' '}
               <Link
-                to="/create-account"
+                to="/AddAgent"
                 className="font-semibold text-primary-600 hover:text-primary-700 transition"
               >
                 Create Account
               </Link>
             </p>
-          </div>
+          </div> */}
         </div>
 
         {/* Footer */}
